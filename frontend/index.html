@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Demo App</title>
+</head>
+<body>
+    <div id="root"></div>
+    <script>
+        fetch('/api/users')
+            .then(r => r.json())
+            .then(users => {
+                document.getElementById('root').innerHTML = 
+                    '<h1>Users</h1><ul>' + 
+                    users.map(u => '<li>' + u.name + '</li>').join('') + 
+                    '</ul>';
+            });
+    </script>
+</body>
+</html>
